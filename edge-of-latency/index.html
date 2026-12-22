@@ -27,7 +27,7 @@
     background: var(--void);
   }
   .bar {
-    position: fixed; top: 12px; right: 12px; z-index: 30;
+    position: fixed; bottom: 12px; right: 12px; z-index: 30;
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     background: var(--surface); border: 1px solid var(--rule);
     border-radius: 6px; padding: 6px 8px;
@@ -48,7 +48,7 @@
   .btn:hover, .btn:focus-visible { border-color: var(--ochre); outline: none; }
   .btn.active { background: rgba(229, 169, 82, 0.18); border-color: var(--ochre); color: #FFF8EA; }
   .drawer {
-    position: fixed; top: 56px; right: 12px; z-index: 31;
+    position: fixed; bottom: 56px; right: 12px; z-index: 31;
     width: min(360px, calc(100vw - 24px));
     background: var(--surface); border: 1px solid var(--rule);
     border-left: 3px solid var(--teal);
@@ -92,7 +92,7 @@
       the 4.2-second fold into the 4D curvature of a 3-sphere (S&sup3;), FlyWire-calibrated neural arbors,
       spinning validation node-galaxies, and the 6,380-work OpenAlex exterior shell.
     </p>
-    <!-- Drop walkthough.mp4 + walkthrough.vtt into this folder to play inline automatically -->
+    <!-- Drop walkthrough.mp4 + walkthrough.vtt into this folder to play inline automatically -->
     <video id="filmVideo" controls preload="metadata">
       <source src="walkthrough.mp4" type="video/mp4">
       <track kind="captions" src="walkthrough.vtt" srclang="en" label="English captions" default>
@@ -122,7 +122,7 @@
     <li><b>Return to disk:</b> Two-finger tap, 1.5 s hold, or press <code>Esc</code>.</li>
   </ul>
   <p>
-    <b>Performance tip:</b> If frame rate feels slow on an integrated laptop GPU, select <b>Lite GPU</b> above.
+    <b>Performance tip:</b> If frame rate feels slow on an integrated laptop GPU, select <b>Lite GPU</b> below.
     For zero-GPU viewing, select <b>Walkthrough Film</b>.
   </p>
   <div class="note">
