@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /edge-of-latency/
 Sitemap: https://rufinoqjimenez.com/sitemap.xml
 
 # No use of this site for the training of machine-learning systems (see https://rufinoqjimenez.com/rights/).

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>What Lies at the Edge of Latency · ACM Creativity &amp; Cognition 2027 Online Exhibition</title>
+<style>
+  :root {
+    --void: #05070D;
+    --surface: rgba(11, 15, 26, 0.90);
+    --card: #121828;
+    --rule: rgba(234, 229, 217, 0.20);
+    --bone: #EFEAE0;
+    --dim: #9CA6BA;
+    --ochre: #E5A952;
+    --teal: #54BC9E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--void); color: var(--bone);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #stage {
+    position: fixed; inset: 0; width: 100%; height: 100%; border: 0;
+    background: var(--void);
+  }
+  .bar {
+    position: fixed; top: 12px; right: 12px; z-index: 30;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 6px 8px;
+    backdrop-filter: blur(8px);
+    font-size: 12px;
+  }
+  .bar-title {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ochre); padding: 0 6px 0 2px;
+  }
+  .btn {
+    background: transparent; color: var(--bone);
+    border: 1px solid var(--rule); border-radius: 4px;
+    padding: 4px 9px; font-size: 11.5px; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover, .btn:focus-visible { border-color: var(--ochre); outline: none; }
+  .btn.active { background: rgba(229, 169, 82, 0.18); border-color: var(--ochre); color: #FFF8EA; }
+  .drawer {
+    position: fixed; top: 56px; right: 12px; z-index: 31;
+    width: min(360px, calc(100vw - 24px));
+    background: var(--surface); border: 1px solid var(--rule);
+    border-left: 3px solid var(--teal);
+    border-radius: 6px; padding: 14px 16px;
+    backdrop-filter: blur(10px);
+    font-size: 12.5px; line-height: 1.5; color: #D7D2C6;
+  }
+  .drawer[hidden] { display: none; }
+  .drawer h2 { font-size: 13.5px; color: var(--bone); margin-bottom: 6px; }
+  .drawer ul { margin: 6px 0 10px 16px; }
+  .drawer li { margin-bottom: 4px; }
+  .drawer a { color: var(--ochre); }
+  .note { font-size: 11px; color: var(--dim); border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px; }
+  #filmPanel {
+    position: fixed; inset: 0; z-index: 20;
+    background: var(--void);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 72px 24px 24px 24px; text-align: center;
+  }
+  #filmPanel[hidden] { display: none; }
+  .film-box {
+    max-width: 780px; width: 100%;
+    background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 24px;
+  }
+  .film-box h2 { font-size: 18px; margin-bottom: 8px; color: var(--bone); }
+  .film-box p { font-size: 13.5px; line-height: 1.55; color: #CFC9BC; margin-bottom: 14px; }
+  .film-box video { width: 100%; border-radius: 4px; background: #000; display: none; }
+</style>
+</head>
+<body>
+
+<iframe id="stage" title="What Lies at the Edge of Latency interactive WebGL 2 exhibition artwork" src="latent-curvature.html?mtol=0.08" allow="fullscreen"></iframe>
+
+<div id="filmPanel" hidden role="region" aria-label="Captioned walkthrough film fallback">
+  <div class="film-box">
+    <h2>Captioned Walkthrough Film (Zero-GPU Fallback)</h2>
+    <p>
+      For visitors on devices without hardware WebGL 2 acceleration (or browsing on mobile/restricted networks),
+      this captioned 60 fps film documents the flat hyperbolic Poincar&eacute; disk, figurative exergy/anergy pulses,
+      the 4.2-second fold into the 4D curvature of a 3-sphere (S&sup3;), FlyWire-calibrated neural arbors,
+      spinning validation node-galaxies, and the 6,380-work OpenAlex exterior shell.
+    </p>
+    <!-- Drop walkthough.mp4 + walkthrough.vtt into this folder to play inline automatically -->
+    <video id="filmVideo" controls preload="metadata">
+      <source src="walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="walkthrough.vtt" srclang="en" label="English captions" default>
+    </video>
+    <p id="filmFallbackLink">
+      Documentation &amp; artist portfolio: <a href="https://rufinoqjimenez.com" target="_blank" rel="noopener" style="color:#E5A952;">https://rufinoqjimenez.com</a>
+    </p>
+    <button type="button" class="btn active" id="backToLive">Return to Live Interactive WebGL 2 Piece</button>
+  </div>
+</div>
+
+<nav class="bar" aria-label="Exhibition display controls">
+  <span class="bar-title">What Lies at the Edge of Latency</span>
+  <button type="button" class="btn active" id="btnStd" title="Native display resolution with 0.08 px parity tolerance">Standard GPU</button>
+  <button type="button" class="btn" id="btnLite" title="Integrated laptop preset: 1.0 MP map surface and 0.75x fold scale (~48 fps on integrated GPUs)">Lite GPU</button>
+  <button type="button" class="btn" id="btnFilm" title="Captioned video walkthrough for devices without WebGL 2">Walkthrough Film</button>
+  <button type="button" class="btn" id="btnHelp" aria-expanded="false" aria-controls="helpDrawer">Guide</button>
+</nav>
+
+<aside id="helpDrawer" class="drawer" hidden aria-label="Interaction and accessibility guide">
+  <h2>Navigating What Lies at the Edge of Latency</h2>
+  <ul>
+    <li><b>Drag / Touch:</b> Re-centre any neighbourhood on the hyperbolic Poincar&eacute; disk.</li>
+    <li><b>Click / Tap node:</b> Open its linked information cell and cross-references.</li>
+    <li><b>Trigger the fold:</b> Push the flattened disk across a smooth 4.2-second sweep into the 4D curvature of a 3-sphere (S&sup3; &sub; &#8477;&sup4;).</li>
+    <li><b>Inside S&sup3;:</b> Drag or pinch to orbit FlyWire-calibrated arbors, spinning validation galaxies, and the 6,380-work OpenAlex exterior shell.</li>
+    <li><b>Return to disk:</b> Two-finger tap, 1.5 s hold, or press <code>Esc</code>.</li>
+  </ul>
+  <p>
+    <b>Performance tip:</b> If frame rate feels slow on an integrated laptop GPU, select <b>Lite GPU</b> above.
+    For zero-GPU viewing, select <b>Walkthrough Film</b>.
+  </p>
+  <div class="note">
+    Artist: Rufino Q. Jimenez &middot; <a href="https://rufinoqjimenez.com" target="_blank" rel="noopener">rufinoqjimenez.com</a><br>
+    Privacy &amp; Safety: Runs 100% client-side; collects zero personal data; smooth non-flashing transitions.
+  </div>
+</aside>
+
+<script>
+  const stage = document.getElementById("stage");
+  const filmPanel = document.getElementById("filmPanel");
+  const filmVideo = document.getElementById("filmVideo");
+  const btnStd = document.getElementById("btnStd");
+  const btnLite = document.getElementById("btnLite");
+  const btnFilm = document.getElementById("btnFilm");
+  const btnHelp = document.getElementById("btnHelp");
+  const helpDrawer = document.getElementById("helpDrawer");
+
+  function setMode(mode) {
+    [btnStd, btnLite, btnFilm].forEach(b => b.classList.remove("active"));
+    if (mode === "std") {
+      btnStd.classList.add("active");
+      filmPanel.hidden = true;
+      stage.src = "latent-curvature.html?mtol=0.08";
+    } else if (mode === "lite") {
+      btnLite.classList.add("active");
+      filmPanel.hidden = true;
+      stage.src = "latent-curvature.html?mtol=0.10&px=1.0&scale=0.75";
+    } else if (mode === "film") {
+      btnFilm.classList.add("active");
+      filmPanel.hidden = false;
+      fetch("walkthrough.mp4", { method: "HEAD" }).then(r => {
+        if (r.ok) { filmVideo.style.display = "block"; }
+      }).catch(() => {});
+    }
+  }
+
+  btnStd.addEventListener("click", () => setMode("std"));
+  btnLite.addEventListener("click", () => setMode("lite"));
+  btnFilm.addEventListener("click", () => setMode("film"));
+  document.getElementById("backToLive").addEventListener("click", () => setMode("std"));
+  btnHelp.addEventListener("click", () => {
+    const open = helpDrawer.hidden;
+    helpDrawer.hidden = !open;
+    btnHelp.setAttribute("aria-expanded", String(open));
+  });
+</script>
+</body>
+</html>
